@@ -1,0 +1,10 @@
+{
+  "name": "TestUser",
+  "cpf": "12345678900",
+  "birthDate": "1990-01-01",
+  "gender": "Masculino",
+  "email": "test@example.com",
+  "country": "Brasil",
+  "state": "SP",
+  "city": "SaoPaulo"
+}

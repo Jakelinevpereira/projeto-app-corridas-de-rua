@@ -1,0 +1,160 @@
+:root {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+  color: #333;
+  background-color: #f0f2f5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: block;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin-top: 0;
+  color: #2c3e50;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+
+.page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+input, select {
+  font-family: inherit;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 10px;
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: #0099ff;
+  box-shadow: 0 0 0 2px rgba(0, 153, 255, 0.2);
+}
+
+/* --- Layout Responsivo --- */
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-wrapper {
+  display: flex;
+  flex: 1;
+  position: relative;
+}
+
+.sidebar-container {
+  width: 260px;
+  background-color: white;
+  border-right: 1px solid #eee;
+  transition: transform 0.3s ease-in-out;
+  z-index: 900;
+}
+
+.content-area {
+  flex: 1;
+  padding: 20px;
+  width: 100%;
+}
+
+/* Hamburger Menu Button */
+.hamburger-btn {
+  display: none; /* Hidden by default on desktop */
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  padding: 5px;
+  margin-right: 15px;
+  cursor: pointer;
+}
+
+/* Races Page Grid */
+.races-grid {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 30px;
+}
+
+/* Mobile Responsive Styles */
+@media (max-width: 768px) {
+  .main-wrapper {
+    flex-direction: column;
+  }
+
+  .sidebar-container {
+    position: fixed;
+    top: 70px; /* Below navbar */
+    left: 0;
+    bottom: 0;
+    width: 260px;
+    transform: translateX(-100%); /* Hidden by default */
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+  }
+
+  .sidebar-container.open {
+    transform: translateX(0);
+  }
+
+  .hamburger-btn {
+    display: block;
+  }
+
+  .races-grid {
+    grid-template-columns: 1fr; /* Stack columns */
+  }
+
+  .nav-links-desktop {
+    display: none !important; /* Hide desktop links on mobile if needed, or adapt */
+  }
+  
+  /* Overlay when sidebar is open */
+  .sidebar-overlay {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 899;
+    display: none;
+  }
+  
+  .sidebar-overlay.visible {
+    display: block;
+  }
+  
+  .close-sidebar-btn {
+    display: block;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #666;
+    align-self: flex-end;
+    margin-bottom: 10px;
+    cursor: pointer;
+  }
+}
+
+.close-sidebar-btn {
+  display: none;
+}
